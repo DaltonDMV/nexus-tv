@@ -1,0 +1,5 @@
+signing-private.xml
+*.pem
+__pycache__/
+*.pyc
+launcher.previous.py
