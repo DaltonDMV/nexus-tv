@@ -1,0 +1,89 @@
+{
+  "product": "NEXUS TV OS",
+  "version": "0.3.0",
+  "locale": "pt-BR",
+  "purpose": "Referência visual e de interação para um launcher de TV com baixo consumo de recursos.",
+  "palette": {
+    "background": "#090b11",
+    "surface": "#11151e",
+    "surfaceRaised": "#171c27",
+    "surfaceHover": "#1d2431",
+    "textPrimary": "#f3f5fa",
+    "textSecondary": "#c2c8d5",
+    "textMuted": "#858d9d",
+    "accentLavender": "#a8baff",
+    "accentBlue": "#91c0df",
+    "success": "#81c9ab",
+    "warning": "#e4c88d",
+    "danger": "#e6989b",
+    "border": "rgba(187, 199, 224, 0.13)"
+  },
+  "typography": {
+    "families": ["Inter", "Segoe UI", "Roboto", "Arial", "sans-serif"],
+    "loading": "Usa fontes locais do sistema; não depende de fontes remotas.",
+    "scalePx": {
+      "micro": 8,
+      "caption": 9,
+      "label": 10,
+      "body": 12,
+      "bodyLarge": 15,
+      "headingSmall": 19,
+      "headingLarge": 36,
+      "welcome": 43
+    },
+    "weights": [450, 550, 650, 750],
+    "numeric": "Usar números tabulares em relógios, progresso e leituras do sistema."
+  },
+  "spacingPx": {
+    "unit": 4,
+    "values": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 72],
+    "tvSafeInset": "Clamp de 28 px a 70 px conforme a largura da tela.",
+    "contentMaximum": 1600
+  },
+  "dimensionsPx": {
+    "topBarHeight": 76,
+    "topBarCompactHeight": 62,
+    "homeDockCard": {
+      "minimumHeight": 89,
+      "logoBox": "46–54 square",
+      "minimumTouchTarget": 44
+    },
+    "settingsSidebarWidth": 205,
+    "settingsCardRadius": 12,
+    "dialogMaximumWidth": 470,
+    "minimumViewportWidth": 360,
+    "supportedViewports": ["1280×720", "1920×1080"]
+  },
+  "shape": {
+    "smallRadius": 9,
+    "mediumRadius": 14,
+    "largeRadius": 20,
+    "focusOutline": "3 px solid accent, 4 px offset"
+  },
+  "icons": {
+    "style": "SVG local, traço de 1.6–1.8 px, sem dependência de pacote externo.",
+    "sizesPx": [15, 16, 17, 24, 34],
+    "appMarks": "Marcas tipográficas e formas locais de demonstração; logotipos oficiais devem ser fornecidos e revisados na distribuição final."
+  },
+  "motion": {
+    "fastMs": 140,
+    "standardMs": 200,
+    "emphasisMs": 230,
+    "easing": "cubic-bezier(.2, .7, .25, 1)",
+    "policy": "Movimento acionado por interação; não manter animações em repouso.",
+    "reducedMotion": "Desativar transições e animações quando prefers-reduced-motion: reduce estiver ativo."
+  },
+  "breakpointsPx": {
+    "compactDesktop": 1080,
+    "tablet": 790,
+    "narrow": 560,
+    "shortViewport": 680
+  },
+  "performance": {
+    "runtimeDependencies": 0,
+    "remoteAssets": 0,
+    "persistentBrowserStorage": false,
+    "backgroundPolling": false,
+    "nativeSystemCommandsInBrowser": false
+  }
+}

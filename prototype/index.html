@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090b11">
+    <meta name="description" content="Protótipo interativo da interface NEXUS TV OS, uma experiência de TV leve e acessível.">
+    <title>NEXUS TV OS — Protótipo interativo</title>
+    <link rel="icon" href="./assets/nexus-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./scripts/main.js"></script>
+  </head>
+  <body>
+    <div class="boot-splash" id="boot-splash" role="status" aria-live="polite" aria-hidden="true" hidden>
+      <div class="boot-content">
+        <span class="boot-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 31V9h5.1l15.8 15.2V9H33v22h-5.1L12.1 15.8V31H7Z" fill="currentColor"/></svg></span>
+        <p class="boot-wordmark">NEXUS</p>
+        <p class="boot-edition">TV OS</p>
+        <span class="boot-loader" aria-hidden="true"></span>
+        <p class="boot-caption">Preparando sua sala</p>
+      </div>
+    </div>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" type="button" data-page="home" aria-label="NEXUS TV OS — início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false"><path d="M7 31V9h5.1l15.8 15.2V9H33v22h-5.1L12.1 15.8V31H7Z" fill="currentColor"/><path d="M31.6 7.5h1.9v1.9h-1.9z" fill="currentColor" opacity=".62"/></svg>
+          </span>
+          <span class="brand-copy"><span class="brand-name">NEXUS</span><span class="brand-edition">TV OS</span></span>
+        </button>
+
+        <nav class="top-nav" aria-label="Navegação principal">
+          <button class="nav-link" type="button" data-page="home" aria-current="page">Início</button>
+          <button class="nav-link" type="button" data-page="apps">Aplicativos</button>
+          <button class="nav-link" type="button" data-page="settings">Configurações</button>
+        </nav>
+
+        <div class="system-tray" role="group" aria-label="Estado do sistema demonstrativo">
+          <button class="tray-status" type="button" data-action="open-network" aria-label="Abrir configurações de rede; conexão não verificada" title="Conexão não verificada">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5a13 13 0 0 1 17 0M6.8 13a8 8 0 0 1 10.4 0m-7.1 3.4a3 3 0 0 1 3.8 0M12 20h.01"/></svg>
+            <span id="connection-label">Rede não verificada</span>
+          </button>
+          <button class="tray-status tray-bluetooth" type="button" data-action="open-bluetooth" aria-label="Abrir configurações de Bluetooth demonstrativas" title="Bluetooth: demonstração">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg>
+            <span>Bluetooth</span>
+          </button>
+          <div class="clock-block" aria-label="Hora local do navegador">
+            <time id="clock" datetime="">00:00</time>
+            <span id="calendar-date">—</span>
+          </div>
+          <button class="power-button" type="button" data-action="power-menu" aria-label="Abrir menu de energia" title="Energia">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9m5.7-6.1a8 8 0 1 1-11.4 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <section class="screen home-screen" id="home-screen" data-screen="home" aria-labelledby="welcome-title">
+          <div class="home-intro">
+            <div class="welcome-copy">
+              <p class="eyebrow"><span class="eyebrow-dot"></span><span id="welcome-date">NEXUS TV OS · 0.3.0</span></p>
+              <p class="welcome-greeting" id="greeting">Boa noite.</p>
+              <h1 id="welcome-title">O que vamos assistir hoje?</h1>
+              <p class="welcome-support">Tudo o que você gosta, a um toque de distância.</p>
+            </div>
+            <aside class="home-art" aria-label="NEXUS TV OS, perfil-alvo PCWare IPX1800G2, protótipo visual">
+              <div class="home-art-top"><span class="art-kicker">UMA NOVA FORMA DE ASSISTIR</span><span class="version-chip">v0.3.0</span></div>
+              <div class="home-art-bottom"><span class="art-wordmark">NEXUS<span>TV OS</span></span><span class="art-caption">Leve por natureza. Feito para a sala.</span></div>
+            </aside>
+          </div>
+
+          <section class="app-dock-section" aria-labelledby="dock-title">
+            <div class="section-heading">
+              <div><p class="eyebrow section-eyebrow">SEU ESPAÇO DE ENTRETENIMENTO</p><h2 id="dock-title">Aplicativos</h2></div>
+              <button class="text-action" type="button" data-page="apps">Ver biblioteca <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="app-grid app-grid--dock" id="home-app-grid" aria-label="Aplicativos disponíveis"></div>
+            <div class="availability-legend" aria-label="Legenda de disponibilidade dos aplicativos">
+              <span><span class="legend-indicator legend-indicator--ready" aria-hidden="true"></span>Netflix · testado no hardware informado</span>
+              <span><span class="legend-indicator legend-indicator--configured" aria-hidden="true"></span>YouTube, Prime Video e Globoplay · teste pendente</span>
+              <span><span class="legend-indicator legend-indicator--planned" aria-hidden="true"></span>Outros serviços · aguardando integração</span>
+            </div>
+          </section>
+
+          <footer class="home-footer">
+            <span class="prototype-disclaimer"><span class="disclaimer-mark" aria-hidden="true">i</span>Protótipo visual · ações do Linux simuladas</span>
+            <div class="keyboard-hints" aria-label="Atalhos de navegação">
+              <span><kbd>←</kbd><kbd>→</kbd> navegar</span><span><kbd>Enter</kbd> selecionar</span><span><kbd>Esc</kbd> voltar</span>
+            </div>
+          </footer>
+        </section>
+
+        <section class="screen library-screen" id="apps-screen" data-screen="apps" aria-labelledby="library-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow section-eyebrow">TUDO EM UM SÓ LUGAR</p><h1 id="library-title">Biblioteca</h1><p class="page-description">Acesso rápido aos serviços integrados e aos que estão no nosso caminho.</p></div>
+            <div class="filter-group" role="group" aria-label="Filtrar aplicativos">
+              <button type="button" class="filter-button is-selected" data-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="filter-button" data-filter="favorites" aria-pressed="false">Favoritos <span id="favorite-count">04</span></button>
+            </div>
+          </div>
+          <p class="library-summary" id="library-summary" aria-live="polite"></p>
+          <div class="app-grid app-grid--library" id="library-app-grid" aria-label="Biblioteca de aplicativos"></div>
+          <footer class="library-footer"><span>Marque a estrela para organizar seus favoritos neste protótipo.</span><span>Estado temporário · não é salvo no sistema</span></footer>
+        </section>
+
+        <section class="screen settings-screen" id="settings-screen" data-screen="settings" aria-labelledby="settings-title" hidden>
+          <div class="settings-heading">
+            <div><p class="eyebrow section-eyebrow">PREFERÊNCIAS DO DISPOSITIVO</p><h1 id="settings-title">Configurações</h1></div>
+            <span class="settings-mode"><span aria-hidden="true"></span>Experiência demonstrativa</span>
+          </div>
+          <div class="settings-layout">
+            <nav class="settings-navigation" id="settings-navigation" aria-label="Categorias de configurações"></nav>
+            <div class="settings-detail" id="settings-detail" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="launch-overlay" id="launch-overlay" role="status" aria-live="assertive" aria-hidden="true" hidden>
+      <div class="launch-content">
+        <span class="launch-brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 31V9h5.1l15.8 15.2V9H33v22h-5.1L12.1 15.8V31H7Z" fill="currentColor"/></svg></span>
+        <p class="launch-kicker">INICIANDO EXPERIÊNCIA</p>
+        <h2 id="launch-title">Abrindo aplicativo…</h2>
+        <span class="loading-indicator" aria-hidden="true"></span>
+        <p class="launch-note">Demonstração visual · nenhum aplicativo externo foi iniciado</p>
+      </div>
+    </div>
+
+    <dialog class="system-dialog" id="system-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-content" id="dialog-content"></div>
+    </dialog>
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  </body>
+</html>
